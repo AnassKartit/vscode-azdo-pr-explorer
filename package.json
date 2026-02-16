@@ -1,0 +1,409 @@
+{
+  "name": "azdo-pr-explorer",
+  "displayName": "Azure DevOps PR Explorer",
+  "description": "Review and manage Azure DevOps Pull Requests directly in VS Code — inline comments, file diff viewer, folder tree, vote, approve, merge. Supports multi-org and PAT authentication.",
+  "version": "1.0.0",
+  "publisher": "AnassKartit",
+  "license": "MIT",
+  "icon": "resources/icons/app-icon.png",
+  "galleryBanner": {
+    "color": "#0078d4",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AnassKartit/vscode-azdo-pr-explorer"
+  },
+  "homepage": "https://github.com/AnassKartit/vscode-azdo-pr-explorer#readme",
+  "bugs": {
+    "url": "https://github.com/AnassKartit/vscode-azdo-pr-explorer/issues"
+  },
+  "keywords": [
+    "azure devops",
+    "pull request",
+    "code review",
+    "azdo",
+    "azure repos",
+    "devops",
+    "diff viewer",
+    "inline comments",
+    "pull request review",
+    "git"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "azdo-pr-explorer",
+          "title": "Azure DevOps Pull Requests",
+          "icon": "resources/icons/app-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "azdo-pr-explorer": [
+        {
+          "id": "azdoPullRequests",
+          "name": "Pull Requests"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "azdo-pr.login",
+        "title": "Connect to Azure DevOps",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "azdo-pr.setOrganization",
+        "title": "Set Organization",
+        "icon": "$(organization)"
+      },
+      {
+        "command": "azdo-pr.setProject",
+        "title": "Switch Project",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "azdo-pr.refresh",
+        "title": "Refresh Pull Requests",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "azdo-pr.openInBrowser",
+        "title": "Open in Browser",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "azdo-pr.addComment",
+        "title": "Add Comment",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "azdo-pr.switchContext",
+        "title": "Switch Context (Org/Project)",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "azdo-pr.switchAccount",
+        "title": "Switch Microsoft Account",
+        "icon": "$(person-add)"
+      },
+      {
+        "command": "azdo-pr.setPat",
+        "title": "Sign in with PAT",
+        "icon": "$(key)"
+      },
+      {
+        "command": "azdo-pr.clearPat",
+        "title": "Clear PAT",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "azdo-pr.openFileDiff",
+        "title": "Open File Diff",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "azdo-pr.openCommentInDiff",
+        "title": "Open Comment in File",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "azdo-pr.createInlineComment",
+        "title": "Add Comment",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "azdo-pr.replyToComment",
+        "title": "Reply",
+        "icon": "$(reply)"
+      },
+      {
+        "command": "azdo-pr.editComment",
+        "title": "Edit Comment",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "azdo-pr.deleteComment",
+        "title": "Delete Comment",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "azdo-pr.likeComment",
+        "title": "Like",
+        "icon": "$(thumbsup)"
+      },
+      {
+        "command": "azdo-pr.resolveThread",
+        "title": "Resolve / Reactivate",
+        "icon": "$(check)"
+      },
+      {
+        "command": "azdo-pr.votePr",
+        "title": "Vote on PR",
+        "icon": "$(feedback)"
+      },
+      {
+        "command": "azdo-pr.completePr",
+        "title": "Complete (Merge) PR",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "azdo-pr.abandonPr",
+        "title": "Abandon PR",
+        "icon": "$(circle-slash)"
+      },
+      {
+        "command": "azdo-pr.checkoutBranch",
+        "title": "Checkout Branch",
+        "icon": "$(source-control)"
+      },
+      {
+        "command": "azdo-pr.copyLink",
+        "title": "Copy PR Link",
+        "icon": "$(link)"
+      },
+      {
+        "command": "azdo-pr.openCommentInDiff",
+        "title": "Open Comment in File",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "azdo-pr.filterByAge",
+        "title": "Filter by Age",
+        "icon": "$(clock)"
+      },
+      {
+        "command": "azdo-pr.filterByRepo",
+        "title": "Filter by Repository",
+        "icon": "$(repo)"
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "azdoPullRequests",
+        "contents": "Connect with your Microsoft account to browse pull requests.\n[$(sign-in) Connect to Azure DevOps](command:azdo-pr.login)\n\nor use a Personal Access Token\n[$(key) Sign in with PAT](command:azdo-pr.setPat)",
+        "when": "!azdo-pr.isSignedIn"
+      },
+      {
+        "view": "azdoPullRequests",
+        "contents": "Pick your Azure DevOps organization.\n[$(organization) Choose Organization](command:azdo-pr.setOrganization)",
+        "when": "azdo-pr.isSignedIn && !azdo-pr.hasOrg"
+      },
+      {
+        "view": "azdoPullRequests",
+        "contents": "Now pick a project.\n[$(project) Choose Project](command:azdo-pr.setProject)",
+        "when": "azdo-pr.isSignedIn && azdo-pr.hasOrg && !azdo-pr.hasProject"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "azdo-pr.login",
+          "when": "view == azdoPullRequests && !azdo-pr.isSignedIn",
+          "group": "navigation@1"
+        },
+        {
+          "command": "azdo-pr.setProject",
+          "when": "view == azdoPullRequests && azdo-pr.hasOrg",
+          "group": "navigation@2"
+        },
+        {
+          "command": "azdo-pr.refresh",
+          "when": "view == azdoPullRequests && azdo-pr.isReady",
+          "group": "navigation@3"
+        },
+        {
+          "command": "azdo-pr.filterByAge",
+          "when": "view == azdoPullRequests && azdo-pr.isReady",
+          "group": "navigation@4"
+        },
+        {
+          "command": "azdo-pr.filterByRepo",
+          "when": "view == azdoPullRequests && azdo-pr.isReady",
+          "group": "navigation@5"
+        },
+        {
+          "command": "azdo-pr.setOrganization",
+          "when": "view == azdoPullRequests",
+          "group": "config@1"
+        },
+        {
+          "command": "azdo-pr.setProject",
+          "when": "view == azdoPullRequests",
+          "group": "config@2"
+        },
+        {
+          "command": "azdo-pr.switchContext",
+          "when": "view == azdoPullRequests && azdo-pr.isSignedIn",
+          "group": "config@3"
+        },
+        {
+          "command": "azdo-pr.switchAccount",
+          "when": "view == azdoPullRequests && azdo-pr.isSignedIn",
+          "group": "config@4"
+        },
+        {
+          "command": "azdo-pr.setPat",
+          "when": "view == azdoPullRequests",
+          "group": "config@5"
+        },
+        {
+          "command": "azdo-pr.clearPat",
+          "when": "view == azdoPullRequests && azdo-pr.isSignedIn",
+          "group": "config@6"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "azdo-pr.openInBrowser",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "inline@1"
+        },
+        {
+          "command": "azdo-pr.votePr",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "inline@2"
+        },
+        {
+          "command": "azdo-pr.checkoutBranch",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "inline@3"
+        },
+        {
+          "command": "azdo-pr.openInBrowser",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "navigation@1"
+        },
+        {
+          "command": "azdo-pr.copyLink",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "navigation@2"
+        },
+        {
+          "command": "azdo-pr.addComment",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "azdo-pr.votePr",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "azdo-pr.checkoutBranch",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "1_actions@3"
+        },
+        {
+          "command": "azdo-pr.completePr",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "2_lifecycle@1"
+        },
+        {
+          "command": "azdo-pr.abandonPr",
+          "when": "view == azdoPullRequests && viewItem == pr",
+          "group": "2_lifecycle@2"
+        },
+        {
+          "command": "azdo-pr.openFileDiff",
+          "when": "view == azdoPullRequests && viewItem == file",
+          "group": "inline@1"
+        }
+      ],
+      "comments/commentThread/title": [
+        {
+          "command": "azdo-pr.resolveThread",
+          "group": "inline",
+          "when": "commentController == azdo-pr-comments && commentThreadContext == azdoThread"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "azdo-pr.replyToComment",
+          "group": "inline",
+          "when": "commentController == azdo-pr-comments"
+        }
+      ],
+      "comments/comment/title": [
+        {
+          "command": "azdo-pr.editComment",
+          "group": "inline@1",
+          "when": "commentController == azdo-pr-comments && comment == azdoComment"
+        },
+        {
+          "command": "azdo-pr.deleteComment",
+          "group": "inline@2",
+          "when": "commentController == azdo-pr-comments && comment == azdoComment"
+        },
+        {
+          "command": "azdo-pr.likeComment",
+          "group": "inline@3",
+          "when": "commentController == azdo-pr-comments && comment == azdoComment"
+        }
+      ],
+      "comments/comment/context": [
+        {
+          "command": "azdo-pr.editComment",
+          "group": "1_edit@1",
+          "when": "commentController == azdo-pr-comments && comment == azdoComment"
+        },
+        {
+          "command": "azdo-pr.deleteComment",
+          "group": "1_edit@2",
+          "when": "commentController == azdo-pr-comments && comment == azdoComment"
+        },
+        {
+          "command": "azdo-pr.likeComment",
+          "group": "2_like@1",
+          "when": "commentController == azdo-pr-comments && comment == azdoComment"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Azure DevOps PR Explorer",
+      "properties": {
+        "azdo-pr.organization": {
+          "type": "string",
+          "default": "",
+          "description": "Azure DevOps organization name"
+        },
+        "azdo-pr.project": {
+          "type": "string",
+          "default": "",
+          "description": "Azure DevOps project name"
+        },
+        "azdo-pr.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Base URL (e.g. https://dev.azure.com/myorg). Leave empty to auto-derive from organization."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "deploy": "npm run package && code --install-extension *.vsix && echo 'Installed — reload VS Code window to apply'"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.15.0",
+    "typescript": "^5.3.0"
+  }
+}
