@@ -2,7 +2,7 @@
   "name": "azdo-pr-explorer",
   "displayName": "Azure DevOps PR Explorer",
   "description": "Review and manage Azure DevOps Pull Requests directly in VS Code — inline comments, file diff viewer, folder tree, vote, approve, merge. Supports multi-org and PAT authentication.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "AnassKartit",
   "license": "MIT",
   "icon": "resources/icons/app-icon.png",
